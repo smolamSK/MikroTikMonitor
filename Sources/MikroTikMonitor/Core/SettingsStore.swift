@@ -21,7 +21,9 @@ final class SettingsStore {
         port = storedPort != 0 ? storedPort : (storedHTTPS ? 443 : 80)
         useHTTPS = storedHTTPS
         allowSelfSigned = defaults.object(forKey: "allowSelfSigned") as? Bool ?? true
-        username = defaults.string(forKey: "username") ?? ""
+        // RouterOS's default user; an empty username can never log in anyway.
+        let storedUser = defaults.string(forKey: "username") ?? ""
+        username = storedUser.isEmpty ? "admin" : storedUser
         menuBarInterface = defaults.string(forKey: "menuBarInterface") ?? ""
         password = Keychain.loadPassword()
     }

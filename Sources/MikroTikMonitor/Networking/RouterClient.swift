@@ -9,7 +9,7 @@ enum RouterClientError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConfigured: return "Router connection is not configured. Open Settings."
+        case .notConfigured: return "Router address or username is missing — fill in both in Settings."
         case .badURL: return "Invalid router address."
         case .unauthorized: return "Login failed — check username and password."
         case .httpError(let code, let body):

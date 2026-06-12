@@ -28,7 +28,7 @@ struct SettingsView: View {
             }
 
             Section("Login") {
-                TextField("Username", text: $settings.username, prompt: Text("admin"))
+                TextField("Username", text: $settings.username)
                 SecureField("Password", text: $settings.password)
             }
 
@@ -67,6 +67,7 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .frame(width: 420)
         .fixedSize(horizontal: false, vertical: true)
+        .onDisappear { poller.start() }
     }
 
     private func testConnection() {
