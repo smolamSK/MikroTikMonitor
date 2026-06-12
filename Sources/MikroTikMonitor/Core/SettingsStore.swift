@@ -10,7 +10,7 @@ final class SettingsStore {
     var username: String { didSet { defaults.set(username, forKey: "username") } }
     /// Interface name shown in the menu bar; empty = auto (busiest running interface).
     var menuBarInterface: String { didSet { defaults.set(menuBarInterface, forKey: "menuBarInterface") } }
-    var password: String { didSet { Keychain.savePassword(password) } }
+    var password: String { didSet { PasswordStore.savePassword(password) } }
 
     private let defaults = UserDefaults.standard
 
@@ -25,7 +25,7 @@ final class SettingsStore {
         let storedUser = defaults.string(forKey: "username") ?? ""
         username = storedUser.isEmpty ? "admin" : storedUser
         menuBarInterface = defaults.string(forKey: "menuBarInterface") ?? ""
-        password = Keychain.loadPassword()
+        password = PasswordStore.loadPassword()
     }
 
     var clientConfig: RouterClient.Config {

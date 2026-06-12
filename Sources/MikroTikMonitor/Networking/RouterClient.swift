@@ -37,6 +37,10 @@ final class RouterClient: NSObject, URLSessionDelegate {
         let cfg = URLSessionConfiguration.ephemeral
         cfg.timeoutIntervalForRequest = 5
         cfg.httpCookieAcceptPolicy = .never
+        // The router sends no cache headers; without this, URLSession serves
+        // stale counter values from its cache and all rates read as zero.
+        cfg.requestCachePolicy = .reloadIgnoringLocalCacheData
+        cfg.urlCache = nil
         return URLSession(configuration: cfg, delegate: self, delegateQueue: nil)
     }()
 
